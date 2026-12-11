@@ -1,0 +1,146 @@
+/* =========================================================
+   QR Roll Call - small stylesheet for brand touches.
+   Bootstrap 5 does most of the styling (cards, forms, table,
+   badges, alerts). This file only adds:
+   1. Page background and the gradient navbar
+   2. Brand button
+   3. The glowing QR frame
+   4. Stat number, live dot, avatar circles
+   5. The animated checkmark
+   ========================================================= */
+
+/* ---------- 1. Page background and gradient navbar ---------- */
+body {
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 40%, #faf5ff 100%);
+  background-attachment: fixed;
+}
+
+.brand-navbar {
+  background: linear-gradient(90deg, #312e81, #6d28d9 60%, #a21caf);
+  box-shadow: 0 4px 18px rgba(49, 46, 129, 0.25);
+}
+
+.brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 2. Brand button (Bootstrap doesn't have gradient buttons) ---------- */
+.btn-brand {
+  color: #fff;
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #9333ea 60%, #db2777);
+  box-shadow: 0 6px 16px rgba(147, 51, 234, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+.btn-brand:hover, .btn-brand:focus {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 10px 22px rgba(219, 39, 119, 0.35);
+}
+
+/* ---------- 3. Glowing, pulsing QR frame ---------- */
+.qr-frame {
+  display: inline-block;
+  padding: 6px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+.qr {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  padding: 10px;
+  background: #fff;
+  border-radius: 15px;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 14px 2px rgba(147, 51, 234, 0.35); }
+  50%      { box-shadow: 0 0 34px 8px rgba(219, 39, 119, 0.4); }
+}
+
+/* ---------- 4. Stat number, live dot, avatar circles ---------- */
+.stat-card { min-width: 150px; }
+.stat-number {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #6d28d9;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: live 1.8s infinite;
+}
+@keyframes live {
+  70%  { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+  flex: none;
+}
+/* Five avatar colours, repeated in order */
+.avatar-0 { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+.avatar-1 { background: linear-gradient(135deg, #9333ea, #c084fc); }
+.avatar-2 { background: linear-gradient(135deg, #db2777, #f472b6); }
+.avatar-3 { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+.avatar-4 { background: linear-gradient(135deg, #059669, #34d399); }
+
+.time-badge { font-variant-numeric: tabular-nums; }
+
+/* ---------- 5. Animated checkmark ---------- */
+.result-icon { width: 88px; height: 88px; }
+
+.checkmark { width: 88px; height: 88px; animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+.checkmark-circle { fill: #ecfdf5; stroke: #16a34a; stroke-width: 2.5; }
+.checkmark-tick {
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;        /* length of the tick line */
+  stroke-dashoffset: 48;       /* start hidden ... */
+  animation: draw-tick 0.5s 0.35s ease-out forwards;  /* ... then draw it */
+}
+@keyframes draw-tick { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Friendly warning icon for "already checked in" */
+.warn-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  border: 3px solid #fbbf24;
+  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+/* People who prefer less motion: turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .checkmark-tick { stroke-dashoffset: 0; }
+}

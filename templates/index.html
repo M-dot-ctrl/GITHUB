@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <!-- Left: welcome text + form to start a class -->
+  <div class="col-lg-5">
+    <div class="mb-4">
+      <span class="badge rounded-pill text-bg-primary-subtle text-primary-emphasis mb-2">Smart attendance · スマート出席管理</span>
+      <h1 class="fw-bold display-6">Attendance in one scan.</h1>
+      <p class="lead text-secondary mb-1">Show a QR code, and your students check in from their phones in seconds.</p>
+      <p class="text-primary mb-0" lang="ja">スキャンするだけで出席完了</p>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">Start a class</h2>
+
+        {% if error %}
+        <div class="alert alert-warning" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+          <div class="form-floating mb-3">
+            <input class="form-control" id="class_name" name="class_name" placeholder="e.g. Python Basics" required autofocus autocomplete="off">
+            <label for="class_name">Class name (e.g. Python Basics)</label>
+          </div>
+          <button class="btn btn-brand btn-lg w-100">Show QR code →</button>
+        </form>
+        <p class="form-text mt-2 mb-0">If the class already exists, it will be opened.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: list of existing classes -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 rounded-4 h-100">
+      <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+        <h2 class="h5 fw-bold mb-0">Your classes</h2>
+        <span class="badge rounded-pill text-bg-light">{{ classes|length }}</span>
+      </div>
+      <div class="card-body px-4 pb-4">
+        {% if classes %}
+        <div class="list-group list-group-flush">
+          {% for c in classes %}
+          <a href="{{ url_for('class_page', class_name=c.name) }}"
+             class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 px-2">
+            <span>
+              <span class="fw-semibold d-block">{{ c.name }}</span>
+              <span class="text-secondary small">Created {{ c.created_at[:16] }}</span>
+            </span>
+            <span class="d-flex align-items-center gap-2">
+              <span class="badge rounded-pill text-bg-success">{{ c.present }} present</span>
+              <span class="text-secondary" aria-hidden="true">›</span>
+            </span>
+          </a>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center text-secondary py-5">
+          <div class="fs-1" aria-hidden="true">📋</div>
+          <p class="mb-0">No classes yet. Start your first class on the left.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Three short "how it works" cards -->
+<div class="row g-3 mt-3">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body">
+      <div class="fs-3" aria-hidden="true">📱</div>
+      <h3 class="h6 fw-bold">1. Scan</h3>
+      <p class="text-secondary small mb-0">Students scan the QR code with their phone camera. No app needed.</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body">
+      <div class="fs-3" aria-hidden="true">✍️</div>
+      <h3 class="h6 fw-bold">2. Check in</h3>
+      <p class="text-secondary small mb-0">They type their name and student ID. Each ID can check in only once.</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body">
+      <div class="fs-3" aria-hidden="true">📊</div>
+      <h3 class="h6 fw-bold">3. Track</h3>
+      <p class="text-secondary small mb-0">The list updates by itself, and you can download it as a CSV file.</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

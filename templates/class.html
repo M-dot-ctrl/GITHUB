@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ class_name }} · QR Roll Call{% endblock %}
+{% block head %}
+  <!-- Reload this page every 10 seconds so the attendance list stays up to date -->
+  <meta http-equiv="refresh" content="10">
+{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ class_name }}</li>
+  </ol>
+</nav>
+
+<!-- Title, date and the present-count stat card -->
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <span class="badge rounded-pill text-bg-success-subtle text-success-emphasis mb-2">
+      <span class="live-dot" aria-hidden="true"></span> Live · auto-refresh every 10s
+    </span>
+    <h1 class="fw-bold mb-1">{{ class_name }}</h1>
+    <p class="text-secondary mb-0">{{ today }}</p>
+  </div>
+  <div class="card border-0 shadow-sm rounded-4 stat-card">
+    <div class="card-body text-center py-3 px-4">
+      <div class="stat-number">{{ students|length }}</div>
+      <div class="text-secondary small">{{ 'student' if students|length == 1 else 'students' }} present</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- QR code -->
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-4 text-center">
+        <div class="qr-frame">
+          <img class="qr" src="{{ url_for('qr_image', class_name=class_name) }}" alt="QR code for {{ class_name }}">
+        </div>
+        <h2 class="h5 fw-bold mt-4 mb-1">Scan to check in</h2>
+        <p class="text-secondary small mb-2" lang="ja">スマホのカメラでQRコードを読み取ってください</p>
+        <span class="badge text-bg-light text-wrap fw-normal">{{ link }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendance list -->
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-header bg-white border-0 pt-4 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h2 class="h5 fw-bold mb-0">Attendance list</h2>
+        <a class="btn btn-brand btn-sm" href="{{ url_for('download_csv', class_name=class_name) }}">⬇ Download CSV</a>
+      </div>
+      <div class="card-body px-4 pb-4">
+        {% if students %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr class="text-secondary small">
+                <th scope="col">Student</th>
+                <th scope="col">Student ID</th>
+                <th scope="col" class="text-end">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in students %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <!-- Avatar circle with the first letter of the name -->
+                    <span class="avatar avatar-{{ loop.index0 % 5 }}" aria-hidden="true">{{ s.name[0]|upper }}</span>
+                    <span class="fw-semibold">{{ s.name }}</span>
+                  </div>
+                </td>
+                <td class="text-secondary">{{ s.student_id }}</td>
+                <td class="text-end"><span class="badge rounded-pill text-bg-success-subtle text-success-emphasis time-badge">{{ s.time[11:16] }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center text-secondary py-5">
+          <div class="fs-1" aria-hidden="true">⏳</div>
+          <p class="mb-0">No one has checked in yet.</p>
+          <p class="small mb-0">Waiting for the first scan…</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

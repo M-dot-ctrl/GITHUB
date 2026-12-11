@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Checked in' if ok else 'Notice' }} · QR Roll Call{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+    <div class="card border-0 shadow rounded-4 text-center">
+      <div class="card-body p-4 p-md-5">
+        {% if ok %}
+          <!-- Animated checkmark: the circle pops in, then the tick is drawn -->
+          <div class="result-icon mx-auto mb-3" aria-hidden="true">
+            <svg class="checkmark" viewBox="0 0 52 52">
+              <circle class="checkmark-circle" cx="26" cy="26" r="24"></circle>
+              <path class="checkmark-tick" d="M15 27l7 7 15-15"></path>
+            </svg>
+          </div>
+          <h1 class="h3 fw-bold">Checked in!</h1>
+          <div class="alert alert-success mt-3" role="alert">{{ message }}</div>
+          <p class="text-secondary small mb-0">You can close this page now. · このページを閉じて大丈夫です</p>
+        {% else %}
+          <div class="result-icon warn-icon mx-auto mb-3" aria-hidden="true">!</div>
+          <h1 class="h3 fw-bold">Already checked in</h1>
+          <div class="alert alert-warning mt-3" role="alert">{{ message }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
